@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f20">
+<title>KERAS SOFTWARE | بوابتك الرقمية</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#398bff;--cyan:#48d8e9;--dark:#080f20}
+body{margin:0;font-family:Tahoma,Arial;background:#f4f7fc;color:#18243a}
+a{text-decoration:none}
+button,input{font:inherit}
+.container{width:min(1150px,92%);margin:auto}
+
+/* HEADER */
+header{background:#080f20;color:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #263550}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;color:white;font-size:23px;font-weight:bold;direction:ltr}
+.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#398bff,#48d8e9);display:grid;place-items:center;font-size:26px;box-shadow:0 5px 20px #398bff55}
+.brand span{color:#48d8e9}
+.links{display:flex;gap:25px}
+.links a{color:#cbd7e9;font-size:14px}
+.links a:hover{color:#48d8e9}
+.nav-button{background:#172c4a;color:white;padding:12px 17px;border-radius:10px;border:1px solid #31557d}
+
+/* HERO */
+.hero{background:radial-gradient(ellipse at 80% 20%,#174a7b 0,transparent 45%),linear-gradient(120deg,#080f20,#102643);color:white;overflow:hidden}
+.hero-content{min-height:480px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:55px 0}
+.tag{display:inline-block;padding:9px 15px;border-radius:30px;background:#15385a;color:#6ce1f4;border:1px solid #28628d;font-size:13px}
+.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.45;margin:22px 0}
+.hero h1 span{color:#51d7ec}
+.hero p{color:#c2d1e5;line-height:2;font-size:16px;max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-block;padding:14px 21px;border-radius:12px;font-weight:bold}
+.primary{background:linear-gradient(110deg,#318bff,#40cce5);color:white;box-shadow:0 8px 25px #318bff40}
+.outline{border:1px solid #526d8e;color:white}
+.visual{height:310px;display:grid;place-items:center}
+.circle{width:270px;height:270px;border:1px solid #3b739e;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 80px #318bff25}
+.circle:before,.circle:after{content:"";position:absolute;border:1px solid #28577d;border-radius:50%}
+.circle:before{inset:25px}.circle:after{inset:52px}
+.big-k{width:115px;height:115px;border-radius:32px;background:linear-gradient(140deg,#318bff,#4bd8e7);display:grid;place-items:center;font-size:70px;font-weight:bold;box-shadow:0 12px 40px #318bff65;z-index:2}
+.float{position:absolute;width:58px;height:58px;background:#142c49;border:1px solid #3c6487;border-radius:17px;display:grid;place-items:center;font-size:28px;z-index:3}
+.f1{top:0;right:20px}.f2{bottom:5px;left:0}.f3{bottom:35px;right:-8px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:white;border-radius:17px;padding:23px;margin-top:-25px;position:relative;box-shadow:0 8px 35px #182d4b12}
+.stat{text-align:center;border-left:1px solid #e7edf5}
+.stat:last-child{border:0}
+.stat strong{display:block;color:#1683d9;font-size:25px;margin-bottom:7px}
+.stat small{color:#8492a5}
+
+/* CONTENT */
+section.content{padding:48px 0}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:23px}
+.heading h2{margin:0 0 9px;font-size:25px}
+.heading p{margin:0;color:#8995a7;font-size:13px}
+.heading a{color:#087ed0;font-weight:bold;font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.category{background:white;border:1px solid #e5ebf3;border-radius:16px;padding:18px 8px;text-align:center;cursor:pointer;color:#26354b;transition:.2s}
+.category:hover,.category.active{border-color:#3095ee;background:#eaf5ff;transform:translateY(-3px)}
+.category i{font-style:normal;font-size:30px;display:block;margin-bottom:10px}
+.category b{font-size:13px}
+
+/* SEARCH */
+.searchbox{background:white;border:1px solid #e1e8f0;border-radius:14px;padding:5px 15px;display:flex;align-items:center;gap:10px;max-width:600px}
+.searchbox input{border:0;outline:0;width:100%;padding:13px 0;background:transparent;font-size:15px}
+
+/* APP CARDS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.card{background:white;border:1px solid #e7edf4;border-radius:19px;padding:21px;transition:.25s;box-shadow:0 5px 20px #142a4808}
+.card:hover{transform:translateY(-6px);box-shadow:0 15px 35px #142a4818;border-color:#a9d5f8}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.appicon{width:67px;height:67px;border-radius:19px;display:grid;place-items:center;font-size:36px;background:linear-gradient(140deg,#e3f2ff,#d8f7fa)}
+.available{font-size:11px;padding:7px 11px;border-radius:20px;background:#e6f8ef;color:#15975a}
+.card h3{font-size:18px;margin:17px 0 8px}
+.card p{color:#8390a2;font-size:13px;line-height:1.9;min-height:49px}
+.card-bottom{border-top:1px solid #edf0f4;padding-top:15px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.type{color:#8795a7;font-size:12px}
+.download{background:#087dd0;color:white;padding:10px 15px;border-radius:10px;font-size:13px;font-weight:bold}
+.download:hover{background:#075b9d}
+.empty{display:none;text-align:center;padding:30px;color:#8492a5}
+.hidden{display:none!important}
+
+/* PROMO */
+.promo{padding:30px;border-radius:22px;background:linear-gradient(110deg,#102b4b,#087eaa);color:white;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.promo h2{font-size:25px}.promo p{color:#d4eafa;line-height:1.8}
+.promo a{background:white;color:#0875b8}
+
+/* ABOUT */
+.about{background:white;border:1px solid #e8edf4;padding:30px;border-radius:20px;text-align:center}
+.about .symbol{font-size:42px}
+.about p{color:#8290a3;line-height:2;max-width:700px;margin:15px auto}
+
+/* FOOTER */
+footer{background:#080f20;color:#b9c8dc;padding:40px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px;padding-bottom:25px}
+footer h3{color:white}
+footer p,footer a{font-size:13px;line-height:2}
+footer a{display:block;color:#b9c8dc;margin:8px 0}
+footer a:hover{color:#48d8e9}
+.copyright{text-align:center;border-top:1px solid #273750;padding-top:20px;font-size:12px;line-height:2}
+.copyright span{color:#48d8e9}
+
+@media(max-width:750px){
+ .links{display:none}
+ .hero-content{grid-template-columns:1fr;text-align:center;padding:45px 0}
+ .hero p{margin:auto}
+ .actions{justify-content:center}
+ .visual{height:245px}
+ .circle{width:215px;height:215px}
+ .big-k{width:90px;height:90px;font-size:55px}
+ .stats{padding:17px 5px}
+ .stat strong{font-size:20px}
+ .stat small{font-size:10px}
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .card{padding:13px}
+ .appicon{width:53px;height:53px;font-size:29px}
+ .card h3{font-size:15px}
+ .card p{font-size:12px}
+ .download{padding:9px;font-size:11px}
+ .type{font-size:10px}
+ .promo{display:block;text-align:center}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .footer-grid>div:first-child{grid-column:1/-1}
+}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container nav">
+ <a class="brand" href="#">
+  <div class="logo">K</div>
+  <div>KERAS <span>SOFTWARE</span></div>
+ </a>
+ <nav class="links">
+  <a href="#home">الرئيسية</a>
+  <a href="#categories">الأقسام</a>
+  <a href="#apps">التطبيقات</a>
+  <a href="#about">من نحن</a>
+ </nav>
+ <a href="#apps" class="nav-button">اكتشف التطبيقات ↙</a>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container hero-content">
+ <div>
+  <span class="tag">✦ بوابتك إلى العالم الرقمي</span>
+  <h1>التكنولوجيا تبدأ من هنا<br><span>KERAS SOFTWARE</span></h1>
+  <p>اكتشف مجموعة متميزة من التطبيقات والبرامج الرقمية. حلول ذكية، تصميمات عصرية، وتجربة استخدام سهلة في مكان واحد.</p>
+  <div class="actions">
+   <a href="#apps" class="btn primary">🚀 استكشف التطبيقات</a>
+   <a href="#about" class="btn outline">تعرف علينا</a>
+  </div>
+ </div>
+ <div class="visual">
+  <div class="circle">
+   <div class="big-k">K</div>
+   <div class="float f1">📱</div>
+   <div class="float f2">💻</div>
+   <div class="float f3">⚡</div>
+  </div>
+ </div>
+</div>
+</section>
+
+<div class="container">
+<div class="stats">
+ <div class="stat"><strong>2027</strong><small>رؤية المستقبل</small></div>
+ <div class="stat"><strong>24/7</strong><small>متاح دائماً</small></div>
+ <div class="stat"><strong>100%</strong><small>سهولة الاستخدام</small></div>
+</div>
+</div>
+
+<main class="container">
+
+<section class="content" id="categories">
+ <div class="heading">
+  <div><h2>اكتشف الأقسام</h2><p>اختر القسم المناسب لك</p></div>
+ </div>
+ <div class="categories">
+  <button class="category active" data-filter="all"><i>🌐</i><b>جميع التطبيقات</b></button>
+  <button class="category" data-filter="family"><i>🏠</i><b>الأسرة</b></button>
+  <button class="category" data-filter="education"><i>📚</i><b>التعليم</b></button>
+  <button class="category" data-filter="media"><i>📺</i><b>الإعلام</b></button>
+  <button class="category" data-filter="business"><i>💼</i><b>الأعمال</b></button>
+ </div>
+</section>
+
+<section class="content" id="apps">
+ <div class="heading">
+  <div><h2>⭐ مكتبة التطبيقات</h2><p>تطبيقات وبرامج Keras Software</p></div>
+  <a href="#apps">اكتشف المزيد ←</a>
+ </div>
+
+ <div class="searchbox">
+  <span>🔍</span>
+  <input id="search" type="search" placeholder="ابحث عن تطبيقك المفضل...">
+ </div>
+
+ <div class="grid" id="grid">
+
+  <article class="card" data-category="family" data-name="مصروف البيت">
+   <div class="card-top"><div class="appicon">🏠</div><span class="available">متاح</span></div>
+   <h3>مصروف البيت</h3>
+   <p>إدارة ميزانية الأسرة والمصروفات والفواتير والتقارير.</p>
+   <div class="card-bottom"><span class="type">إدارة الأسرة</span><a class="download" href="downloads/masroof-albait.html" download>تحميل ↙</a></div>
+  </article>
+
+  <article class="card" data-category="business" data-name="كاشير المواقف">
+   <div class="card-top"><div class="appicon">🅿️</div><span class="available">متاح</span></div>
+   <h3>كاشير المواقف</h3>
+   <p>نظام حساب رسوم مواقف السيارات وإدارة الفواتير.</p>
+   <div class="card-bottom"><span class="type">إدارة الأعمال</span><a class="download" href="downloads/parking-cashier.html" download>تحميل ↙</a></div>
+  </article>
+
+  <article class="card" data-category="media" data-name="شيري تي في">
+   <div class="card-top"><div class="appicon">📺</div><span class="available">متاح</span></div>
+   <h3>Sherry TV</h3>
+   <p>منصة للقنوات والبرامج والمحتوى الإعلامي.</p>
+   <div class="card-bottom"><span class="type">إعلام وترفيه</span><a class="download" href="downloads/sherry-tv.html" download>تحميل ↙</a></div>
+  </article>
+
+  <article class="card" data-category="family" data-name="100 أكلة صيامي">
+   <div class="card-top"><div class="appicon">🍲</div><span class="available">متاح</span></div>
+   <h3>100 أكلة صيامي</h3>
+   <p>مكتبة وصفات صيامي بالمقادير وطريقة التحضير.</p>
+   <div class="card-bottom"><span class="type">مطبخ ووصفات</span><a class="download" href="downloads/aklat-siyami.html" download>تحميل ↙</a></div>
+  </article>
+
+  <article class="card" data-category="education" data-name="مدارس الأحد">
+   <div class="card-top"><div class="appicon">📖</div><span class="available">متاح</span></div>
+   <h3>مدارس الأحد</h3>
+   <p>مناهج تعليمية وروابط الدروس والمتابعة.</p>
+   <div class="card-bottom"><span class="type">التعليم</span><a class="download" href="downloads/sunday-school.html" download>تحميل ↙</a></div>
+  </article>
+
+  <article class="card" data-category="business" data-name="الحضور والانصراف">
+   <div class="card-top"><div class="appicon">🧑‍💼</div><span class="available">قريباً</span></div>
+   <h3>الحضور والانصراف</h3>
+   <p>إدارة حضور الموظفين وسجلات الدوام والتقارير.</p>
+   <div class="card-bottom"><span class="type">إدارة الموظفين</span><span class="type">قريباً</span></div>
+  </article>
+
+ </div>
+ <div class="empty" id="empty">لا توجد تطبيقات مطابقة للبحث.</div>
+</section>
+
+<section class="content">
+ <div class="promo">
+  <div>
+   <h2>عالمك الرقمي في مكان واحد ✨</h2>
+   <p>نقدم لك تطبيقات عملية بتصميم حديث وتجربة استخدام مميزة.</p>
+  </div>
+  <a href="#apps" class="btn">تصفح المكتبة ←</a>
+ </div>
+</section>
+
+<section class="content" id="about">
+ <div class="about">
+  <div class="symbol">💎</div>
+  <h2>عن Keras Software</h2>
+  <p>منصة رقمية تهدف إلى تقديم التطبيقات والبرامج والحلول التقنية التي تساعد على تسهيل الحياة اليومية والعمل، من خلال تصميمات عصرية وأدوات سهلة الاستخدام.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+ <div class="footer-grid">
+  <div>
+   <div class="brand"><div class="logo">K</div><div>KERAS <span>SOFTWARE</span></div></div>
+   <p>منصتك الرقمية لاكتشاف التطبيقات والبرامج والحلول الذكية.</p>
+  </div>
+  <div>
+   <h3>روابط الموقع</h3>
+   <a href="#home">الرئيسية</a>
+   <a href="#apps">التطبيقات</a>
+   <a href="#categories">الأقسام</a>
+  </div>
+  <div>
+   <h3>معلومات</h3>
+   <a href="#about">من نحن</a>
+   <a href="#apps">مكتبة البرامج</a>
+  </div>
+ </div>
+ <div class="copyright">
+  جميع الحقوق محفوظة © 2027 Keras Software
+  <br>تصميم وتطوير <span>عماد ميخائيل</span>
+ </div>
+</div>
+</footer>
+
+<script>
+const search=document.getElementById("search");
+const cards=[...document.querySelectorAll(".card")];
+const buttons=[...document.querySelectorAll(".category")];
+let active="all";
+
+function filter(){
+ let q=search.value.trim().toLowerCase(),count=0;
+ cards.forEach(card=>{
+  let okName=card.dataset.name.toLowerCase().includes(q);
+  let okCategory=active==="all"||card.dataset.category===active;
+  let show=okName&&okCategory;
+  card.classList.toggle("hidden",!show);
+  if(show)count++;
+ });
+ document.getElementById("empty").style.display=count?"none":"block";
+}
+search.addEventListener("input",filter);
+buttons.forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  buttons.forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  active=btn.dataset.filter;
+  filter();
+ });
+});
+</script>
+
+</body>
+</html>
